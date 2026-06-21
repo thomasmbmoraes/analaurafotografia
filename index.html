@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana Laura · Fotografia</title>
+  <meta name="description" content="Ana Laura Fotografia — Ensaios individuais, casais, gestantes, família, casamentos e eventos em Ribeirão Preto e região." />
+  <meta name="keywords" content="fotógrafa, ensaio fotográfico, casamento, gestante, família, casal, Ribeirão Preto" />
+  <meta property="og:title" content="Ana Laura · Fotografia" />
+  <meta property="og:description" content="Fotografias que guardam o que o tempo não deveria apagar." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F8F6F3;
+      --bg2: #E8DED4;
+      --title: #2D2A26;
+      --text: #4A4642;
+      --accent: #8B6B4A;
+      --line: #D9D4CF;
+      --white: #FFFFFF;
+      --dark: #1A1714;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --ease: cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; }
+
+    /* ─── TYPOGRAPHY ─── */
+    h1, h2, h3, h4 { font-family: var(--font-display); color: var(--title); font-weight: 400; line-height: 1.1; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ─── HEADER ─── */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      transition: background .4s var(--ease), backdrop-filter .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    #header.scrolled {
+      background: rgba(248,246,243,.85);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: .04em;
+      transition: color .4s;
+    }
+    #header.scrolled .logo { color: var(--title); }
+    nav { display: flex; align-items: center; gap: 36px; }
+    nav a {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+      transition: color .3s;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 1px; background: var(--accent);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform .3s var(--ease);
+    }
+    nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+    #header.scrolled nav a { color: var(--text); }
+    nav a:hover { color: var(--accent); }
+    .header-wa {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+      border: 1px solid rgba(255,255,255,.3);
+      padding: 8px 18px; border-radius: 2px;
+      transition: background .3s, color .3s, border-color .3s;
+    }
+    .header-wa:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+    #header.scrolled .header-wa { color: var(--accent); border-color: var(--accent); }
+    #header.scrolled .header-wa:hover { background: var(--accent); color: var(--white); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; padding: 4px;
+      width: 34px; cursor: pointer;
+    }
+    .hamburger span {
+      display: block; height: 1px; background: var(--white);
+      transition: background .4s, transform .3s, opacity .3s;
+    }
+    #header.scrolled .hamburger span { background: var(--title); }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 99;
+      background: var(--bg); flex-direction: column; align-items: center; justify-content: center;
+      gap: 36px; opacity: 0; pointer-events: none;
+      transition: opacity .4s var(--ease);
+    }
+    .mobile-nav.open { opacity: 1; pointer-events: all; }
+    .mobile-nav a {
+      font-family: var(--font-display); font-size: 36px; font-weight: 400;
+      color: var(--title); letter-spacing: .02em;
+    }
+    .mobile-nav a:hover { color: var(--accent); }
+    .mobile-nav .mobile-wa {
+      margin-top: 12px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--white); background: var(--accent);
+      padding: 14px 32px; border-radius: 2px;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative; width: 100%; height: 100svh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1600&q=85') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: heroPan 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroPan { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.08) translateX(-20px); } }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,23,20,.45) 0%, rgba(26,23,20,.25) 50%, rgba(26,23,20,.6) 100%); }
+    .hero-content {
+      position: relative; z-index: 2;
+      opacity: 0; transform: translateY(20px);
+      animation: heroFade 1.2s .3s var(--ease) forwards;
+    }
+    @keyframes heroFade { to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow {
+      font-size: 12px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
+      color: rgba(255,255,255,.65); margin-bottom: 20px;
+    }
+    .hero-name {
+      font-family: var(--font-display); font-size: clamp(52px,9vw,96px);
+      font-weight: 300; color: var(--white); letter-spacing: .04em;
+      line-height: 1; margin-bottom: 16px;
+    }
+    .hero-name em { font-style: italic; font-weight: 300; }
+    .hero-subtitle {
+      font-family: var(--font-display); font-size: clamp(16px,2vw,22px);
+      font-weight: 300; font-style: italic;
+      color: rgba(255,255,255,.8); margin-bottom: 44px; letter-spacing: .02em;
+    }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: var(--white);
+      font-size: 13px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+      padding: 16px 40px; border-radius: 2px;
+      transition: background .3s, transform .3s;
+      box-shadow: 0 8px 32px rgba(139,107,74,.35);
+    }
+    .btn-wa:hover { background: #7a5c3d; transform: translateY(-2px); }
+    .btn-wa svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.5); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      animation: heroFade 1.2s 1.2s var(--ease) forwards; opacity: 0;
+    }
+    .hero-scroll::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.4), transparent);
+      animation: scrollLine 2s 1.6s ease-in-out infinite;
+    }
+    @keyframes scrollLine { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.5); } }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 100px 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .section-label {
+      font-size: 11px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(32px,4.5vw,52px); font-weight: 400; color: var(--title);
+      line-height: 1.1; margin-bottom: 24px;
+    }
+    .section-divider {
+      width: 40px; height: 1px; background: var(--accent); margin-bottom: 32px;
+    }
+
+    /* ─── SOBRE ─── */
+    #sobre { padding: 120px 0; }
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .sobre-img-wrap {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/5; border-radius: 1px;
+    }
+    .sobre-img-wrap img {
+      height: 100%; transition: transform .8s var(--ease);
+      filter: grayscale(15%);
+    }
+    .sobre-img-wrap:hover img { transform: scale(1.03); filter: grayscale(0%); }
+    .sobre-img-caption {
+      position: absolute; bottom: 24px; left: 24px;
+      font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.7); background: rgba(26,23,20,.4);
+      backdrop-filter: blur(8px); padding: 6px 14px; border-radius: 1px;
+    }
+    .sobre-text p { font-size: 18px; line-height: 1.85; color: var(--text); margin-bottom: 20px; }
+    .assinatura {
+      font-family: var(--font-display); font-size: 38px; font-style: italic;
+      font-weight: 400; color: var(--accent); margin-top: 36px;
+      letter-spacing: .02em;
+    }
+
+    /* ─── SERVIÇOS ─── */
+    #servicos { background: var(--bg); }
+    .servicos-header { text-align: center; margin-bottom: 64px; }
+    .servicos-header .section-divider { margin: 0 auto 0; }
+    .servicos-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .servico-card {
+      background: var(--white); padding: 44px 36px;
+      transition: background .3s, transform .3s;
+      position: relative; overflow: hidden;
+    }
+    .servico-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+    .servico-card:hover { background: var(--bg); transform: translateY(-4px); }
+    .servico-card:hover::after { transform: scaleX(1); }
+    .servico-icon {
+      width: 40px; height: 40px; margin-bottom: 24px;
+      color: var(--accent);
+    }
+    .servico-card h3 {
+      font-size: 22px; margin-bottom: 12px; font-weight: 400;
+    }
+    .servico-card p { font-size: 15px; line-height: 1.7; color: var(--text); }
+
+    /* ─── PORTFÓLIO ─── */
+    #portfolio { padding: 100px 0; }
+    .portfolio-header { text-align: center; margin-bottom: 48px; }
+    .portfolio-filters {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-size: 12px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text); padding: 8px 20px; border: 1px solid var(--line);
+      border-radius: 2px; transition: all .25s var(--ease); cursor: pointer;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent); color: var(--white); border-color: var(--accent);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 4px;
+    }
+    .portfolio-item {
+      position: relative; overflow: hidden; cursor: pointer;
+      background: var(--line);
+    }
+    .portfolio-item.wide { grid-column: span 2; }
+    .portfolio-item.tall { grid-row: span 2; }
+    .portfolio-item img {
+      width: 100%; height: 100%;
+      transition: transform .7s var(--ease), filter .5s;
+      filter: grayscale(10%);
+      min-height: 280px;
+    }
+    .portfolio-item:hover img { transform: scale(1.07); filter: grayscale(0%); }
+    .portfolio-item-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,23,20,.7) 0%, transparent 60%);
+      opacity: 0; transition: opacity .4s;
+      display: flex; align-items: flex-end; padding: 20px;
+    }
+    .portfolio-item:hover .portfolio-item-overlay { opacity: 1; }
+    .portfolio-item-cat {
+      font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(255,255,255,.8);
+    }
+    .portfolio-item[data-cat].hidden { display: none; }
+
+    /* ─── DIFERENCIAIS ─── */
+    #diferenciais { background: var(--bg2); }
+    .dif-header { text-align: center; margin-bottom: 64px; }
+    .dif-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 40px;
+    }
+    .dif-item { text-align: center; }
+    .dif-icon {
+      width: 48px; height: 48px; margin: 0 auto 20px;
+      color: var(--accent);
+    }
+    .dif-item h3 { font-size: 20px; margin-bottom: 10px; }
+    .dif-item p { font-size: 15px; line-height: 1.7; color: var(--text); }
+
+    /* ─── DEPOIMENTOS ─── */
+    #depoimentos { padding: 100px 0; overflow: hidden; }
+    .dep-header { text-align: center; margin-bottom: 64px; }
+    .dep-track-wrap { position: relative; }
+    .dep-track {
+      display: flex; gap: 24px;
+      transition: transform .6s var(--ease);
+    }
+    .dep-card {
+      background: var(--white); border: 1px solid var(--line);
+      padding: 40px 36px; min-width: 380px; flex-shrink: 0; border-radius: 1px;
+      position: relative;
+    }
+    .dep-card::before {
+      content: '\201C'; font-family: var(--font-display);
+      font-size: 80px; color: var(--line); line-height: 1;
+      position: absolute; top: 16px; left: 28px;
+    }
+    .dep-stars { display: flex; gap: 4px; margin-bottom: 20px; color: var(--accent); }
+    .dep-text {
+      font-family: var(--font-display); font-size: 19px; font-style: italic;
+      font-weight: 300; color: var(--title); line-height: 1.65; margin-bottom: 28px;
+    }
+    .dep-author { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+    .dep-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 40px; }
+    .dep-arrow {
+      width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .3s;
+      color: var(--text);
+    }
+    .dep-arrow:hover { border-color: var(--accent); color: var(--accent); }
+    .dep-dots { display: flex; gap: 8px; }
+    .dep-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--line); cursor: pointer; transition: background .3s, width .3s;
+      border-radius: 3px;
+    }
+    .dep-dot.active { background: var(--accent); width: 20px; }
+
+    /* ─── CTA PRINCIPAL ─── */
+    #cta {
+      background: var(--dark); padding: 120px 0; text-align: center;
+    }
+    .cta-label {
+      font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+      color: rgba(255,255,255,.4); margin-bottom: 24px;
+    }
+    .cta-title {
+      font-family: var(--font-display); font-size: clamp(36px,5vw,68px);
+      font-weight: 400; color: var(--white); line-height: 1.1; margin-bottom: 20px;
+    }
+    .cta-title em { font-style: italic; color: var(--bg2); }
+    .cta-sub { font-size: 18px; color: rgba(255,255,255,.55); margin-bottom: 52px; }
+    .btn-wa-lg {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--accent); color: var(--white);
+      font-size: 14px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+      padding: 20px 52px; border-radius: 2px;
+      transition: background .3s, transform .3s;
+      box-shadow: 0 12px 40px rgba(139,107,74,.4);
+    }
+    .btn-wa-lg:hover { background: #7a5c3d; transform: translateY(-3px); }
+    .btn-wa-lg svg { width: 20px; height: 20px; }
+
+    /* ─── FAQ ─── */
+    #faq { padding: 100px 0; }
+    .faq-header { text-align: center; margin-bottom: 64px; }
+    .faq-wrap { max-width: 760px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 0; cursor: pointer;
+      font-size: 18px; font-family: var(--font-display); font-weight: 400; color: var(--title);
+      transition: color .3s;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-icon {
+      width: 20px; height: 20px; flex-shrink: 0;
+      border: 1px solid var(--line); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .3s, border-color .3s, transform .3s;
+      color: var(--text);
+    }
+    .faq-item.open .faq-icon { background: var(--accent); border-color: var(--accent); color: var(--white); transform: rotate(45deg); }
+    .faq-answer {
+      overflow: hidden; max-height: 0;
+      transition: max-height .5s var(--ease), padding .5s var(--ease);
+      font-size: 16px; line-height: 1.8; color: var(--text); padding: 0;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 28px; }
+
+    /* ─── CTA FINAL ─── */
+    #cta-final {
+      position: relative; min-height: 520px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      overflow: hidden;
+    }
+    .cta-final-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1606216794079-73e08568b9bc?w=1600&q=85') center/cover no-repeat;
+    }
+    .cta-final-overlay { position: absolute; inset: 0; background: rgba(26,23,20,.62); }
+    .cta-final-content { position: relative; z-index: 2; color: var(--white); }
+    .cta-final-content p {
+      font-size: 14px; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.55); margin-bottom: 20px;
+    }
+    .cta-final-content h2 {
+      font-family: var(--font-display); font-size: clamp(32px,4.5vw,56px);
+      font-weight: 400; color: var(--white); margin-bottom: 12px; line-height: 1.15;
+    }
+    .cta-final-num {
+      font-family: var(--font-display); font-size: clamp(22px,3vw,36px);
+      font-style: italic; color: var(--bg2); margin-bottom: 40px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark); padding: 64px 0 40px;
+      color: rgba(255,255,255,.45);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    .footer-logo {
+      font-family: var(--font-display); font-size: 28px; font-weight: 400;
+      color: rgba(255,255,255,.85); letter-spacing: .04em;
+    }
+    .footer-social { display: flex; gap: 20px; }
+    .footer-social a {
+      width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.5); transition: all .3s;
+    }
+    .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-social svg { width: 16px; height: 16px; }
+    .footer-wa-link {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; color: rgba(255,255,255,.6);
+      transition: color .3s;
+    }
+    .footer-wa-link:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 28px; text-align: center; font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    /* ─── FLOATING WA ─── */
+    .float-wa {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366; color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,.4);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .float-wa:hover { transform: scale(1.08); box-shadow: 0 6px 32px rgba(37,211,102,.55); }
+    .float-wa svg { width: 26px; height: 26px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav, .header-wa { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: flex; }
+      .sobre-grid { grid-template-columns: 1fr; gap: 48px; }
+      .servicos-grid { grid-template-columns: repeat(2,1fr); }
+      .dif-grid { grid-template-columns: repeat(2,1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2,1fr); }
+      .portfolio-item.wide { grid-column: span 1; }
+      .footer-inner { flex-direction: column; gap: 32px; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 72px 0; }
+      .container { padding: 0 24px; }
+      #header { padding: 0 24px; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      .dif-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; gap: 3px; }
+      .portfolio-item img { min-height: 200px; }
+      .dep-card { min-width: 300px; padding: 32px 24px; }
+      .float-wa { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── FLOATING WA ─── -->
+<a href="https://wa.me/5516991730100?text=Olá%20Ana%20Laura,%20gostaria%20de%20solicitar%20um%20orçamento!" class="float-wa" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ─── HEADER ─── -->
+<header id="header" role="banner">
+  <a href="#hero" class="logo">Ana Laura</a>
+  <nav aria-label="Navegação principal">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://wa.me/5516991730100?text=Olá%20Ana%20Laura,%20gostaria%20de%20solicitar%20um%20orçamento!" class="header-wa" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </nav>
+  <button class="hamburger" aria-label="Menu" aria-expanded="false" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <a href="#sobre" class="mobile-link">Sobre</a>
+  <a href="#servicos" class="mobile-link">Serviços</a>
+  <a href="#portfolio" class="mobile-link">Portfólio</a>
+  <a href="#depoimentos" class="mobile-link">Depoimentos</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="https://wa.me/5516991730100?text=Olá%20Ana%20Laura,%20gostaria%20de%20solicitar%20um%20orçamento!" class="mobile-wa" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Entrar em contato
+  </a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero" aria-label="Início">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fotografia · Ribeirão Preto</p>
+    <h1 class="hero-name"><em>Ana</em> Laura</h1>
+    <p class="hero-subtitle">Fotografias que guardam o que o tempo não deveria apagar.</p>
+    <a href="https://wa.me/5516991730100?text=Olá%20Ana%20Laura,%20gostaria%20de%20solicitar%20um%20orçamento!" class="btn-wa" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Solicitar Orçamento
+    </a>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">Role</div>
+</section>
+
+<!-- ─── SOBRE ─── -->
+<section id="sobre" aria-labelledby="sobre-title">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1508243771214-6e95d137426b?w=800&q=85" alt="Ana Laura fotografando durante um ensaio" loading="lazy" height="600" />
+        <span class="sobre-img-caption">Por trás das lentes</span>
+      </div>
+      <div class="sobre-text">
+        <p class="section-label reveal">Quem sou eu</p>
+        <h2 class="section-title reveal reveal-delay-1" id="sobre-title">Cada foto é<br/><em>uma história viva.</em></h2>
+        <div class="section-divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2">Sou Ana Laura, fotógrafa especializada em retratos humanos — daqueles que tremem de emoção, que riem sem saber, que olham pro horizonte pensando em algo que só eles conhecem.</p>
+        <p class="reveal reveal-delay-3">Acredito que fotografia não é sobre câmeras ou técnicas. É sobre criar um espaço seguro onde as pessoas se revelam do jeito mais bonito: do jeitinho que são.</p>
+        <p class="reveal reveal-delay-3">Há mais de 8 anos registro momentos em Ribeirão Preto e região — desde o primeiro abraço após o sim até o bebê que ainda nem sabe o quanto é amado.</p>
+        <p class="assinatura reveal reveal-delay-4">Ana Laura</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVIÇOS ─── -->
+<section id="servicos" aria-labelledby="servicos-title">
+  <div class="container">
+    <div class="servicos-header">
+      <p class="section-label reveal">O que fotografo</p>
+      <h2 class="section-title reveal reveal-delay-1" id="servicos-title">Momentos que merecem<br/><em>durar para sempre</em></h2>
+      <div class="section-divider reveal reveal-delay-2" style="margin:0 auto;"></div>
+    </div>
+    <div class="servicos-grid">
+      <!-- Card 1 -->
+      <div class="servico-card reveal">
+        <svg class="servico-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <h3>Ensaios Individuais</h3>
+        <p>Para quem quer se ver com novos olhos. Um ensaio feito com cuidado, leveza e muito cuidado na direção de poses.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="servico-card reveal reveal-delay-1">
+        <svg class="servico-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="9" cy="8" r="3"/><circle cx="15" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6 1.2 0 2.4.3 3.4.8M15 14c3.9 0 7 2.7 7 6"/>
+        </svg>
+        <h3>Casais</h3>
+        <p>A conexão entre dois — registrada com sensibilidade antes que o tempo transforme o agora em saudade.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="servico-card reveal reveal-delay-2">
+        <svg class="servico-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <ellipse cx="12" cy="13" rx="6" ry="8"/><path d="M9 6C9 4.3 10.3 3 12 3s3 1.3 3 3"/><path d="M7 10c-2 .5-3 2-3 3.5"/>
+        </svg>
+        <h3>Gestantes</h3>
+        <p>A magia de um corpo que abriga uma vida. Imagens que vão emocionar mãe e filho por décadas.</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="servico-card reveal reveal-delay-3">
+        <svg class="servico-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M3 21l4-4m0 0l10-10-4-4L3 17m4 0l4 4"/><circle cx="18" cy="6" r="3"/>
+        </svg>
+        <h3>Família</h3>
+        <p>Do caos organizado ao abraço de domingo — registramos o amor que acontece no cotidiano de cada família.</p>
+      </div>
+      <!-- Card 5 -->
+      <div class="servico-card reveal reveal-delay-1">
+        <svg class="servico-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M12 2l1.5 5H19l-4.5 3.5L16 16l-4-3-4 3 1.5-5.5L5 7h5.5z"/>
+        </svg>
+        <h3>Casamentos</h3>
+        <p>Cada detalhe conta a sua história. Trabalho de forma discreta para que nenhuma emoção escape sem ser registrada.</p>
+      </div>
+      <!-- Card 6 -->
+      <div class="servico-card reveal reveal-delay-2">
+        <svg class="servico-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>
+        </svg>
+        <h3>Eventos</h3>
+        <p>Festas, formaturas, aniversários e celebrações em geral — registrados com profissionalismo e atenção aos detalhes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PORTFÓLIO ─── -->
+<section id="portfolio" aria-labelledby="portfolio-title">
+  <div class="container">
+    <div class="portfolio-header">
+      <p class="section-label reveal">Portfólio</p>
+      <h2 class="section-title reveal reveal-delay-1" id="portfolio-title">Um olhar sobre<br/><em>meu trabalho</em></h2>
+    </div>
+    <div class="portfolio-filters reveal">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="casamentos">Casamentos</button>
+      <button class="filter-btn" data-filter="casais">Casais</button>
+      <button class="filter-btn" data-filter="gestantes">Gestantes</button>
+      <button class="filter-btn" data-filter="familia">Família</button>
+      <button class="filter-btn" data-filter="eventos">Eventos</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid">
+      <div class="portfolio-item wide" data-cat="casamentos">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=85" alt="Casamento — noivos se olhando" loading="lazy" height="400" />
+        <div class="portfolio-item-overlay"><span class="portfolio-item-cat">Casamentos</span></div>
+      </div>
+      <div class="portfolio-item tall" data-cat="gestantes">
+        <img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=600&q=85" alt="Ensaio gestante" loading="lazy" height="600" />
+        <div class="portfolio-item-overlay"><span class="portfolio-item-cat">Gestantes</span></div>
+      </div>
+      <div class="portfolio-item" data-cat="casais">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=85" alt="Casal no pôr do sol" loading="lazy" height="280" />
+        <div class="portfolio-item-overlay"><span class="portfolio-item-cat">Casais</span></div>
+      </div>
+      <div class="portfolio-item" data-cat="familia">
+        <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=600&q=85" alt="Família reunida" loading="lazy" height="280" />
+        <div class="portfolio-item-overlay"><span class="portfolio-item-cat">Família</span></div>
+      </div>
+      <div class="portfolio-item" data-cat="casamentos">
+        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&q=85" alt="Detalhe de casamento" loading="lazy" height="280" />
+        <div class="portfolio-item-overlay"><span class="portfolio-item-cat">Casamentos</span></div>
+      </div>
+      <div class="portfolio-item wide" data-cat="casais">
+        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=85" alt="Ensaio de casal na natureza" loading="lazy" height="400" />
+        <div class="portfolio-item-overlay"><span class="portfolio-item-cat">Casais</span></div>
+      </div>
+      <div class="portfolio-item" data-cat="eventos">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=85" alt="Evento celebração" loading="lazy" height="280" />
+        <div class="portfolio-item-overlay"><span class="portfolio-item-cat">Eventos</span></div>
+      </div>
+      <div class="portfolio-item" data-cat="familia">
+        <img src="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?w=600&q=85" alt="Bebê recém-nascido" loading="lazy" height="280" />
+        <div class="portfolio-item-overlay"><span class="portfolio-item-cat">Família</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DIFERENCIAIS ─── -->
+<section id="diferenciais" aria-labelledby="dif-title">
+  <div class="container">
+    <div class="dif-header">
+      <p class="section-label reveal">Por que eu?</p>
+      <h2 class="section-title reveal reveal-delay-1" id="dif-title">Uma experiência feita<br/><em>com cuidado</em></h2>
+      <div class="section-divider reveal reveal-delay-2" style="margin: 0 auto;"></div>
+    </div>
+    <div class="dif-grid">
+      <div class="dif-item reveal">
+        <svg class="dif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="2"/>
+        </svg>
+        <h3>Atendimento Personalizado</h3>
+        <p>Cada sessão é planejada junto com você — locação, figurino, roteiro emocional e tudo que torna o seu ensaio único.</p>
+      </div>
+      <div class="dif-item reveal reveal-delay-1">
+        <svg class="dif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+        <h3>Direcionamento Natural</h3>
+        <p>Nunca digo "pose assim". Crio situações reais para que suas expressões surjam de forma autêntica e espontânea.</p>
+      </div>
+      <div class="dif-item reveal reveal-delay-2">
+        <svg class="dif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+        </svg>
+        <h3>Entrega Cuidadosa</h3>
+        <p>Cada foto é tratada individualmente, com edição refinada que preserva cores naturais e a beleza real do momento.</p>
+      </div>
+      <div class="dif-item reveal reveal-delay-3">
+        <svg class="dif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .05h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91A16 16 0 0016.09 17.9l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <h3>Experiência Leve</h3>
+        <p>Do primeiro contato à entrega das fotos, o processo é descomplicado e acolhedor — para que você se lembre apenas do prazer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DEPOIMENTOS ─── -->
+<section id="depoimentos" aria-labelledby="dep-title">
+  <div class="container">
+    <div class="dep-header">
+      <p class="section-label reveal">Depoimentos</p>
+      <h2 class="section-title reveal reveal-delay-1" id="dep-title">O que dizem<br/><em>meus clientes</em></h2>
+      <div class="section-divider reveal reveal-delay-2" style="margin: 0 auto;"></div>
+    </div>
+    <div class="dep-track-wrap reveal">
+      <div class="dep-track" id="depTrack">
+        <div class="dep-card">
+          <div class="dep-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="dep-text">"Nunca me senti tão à vontade na frente de uma câmera. A Ana Laura tem um jeito especial de conduzir o ensaio — no final, as fotos pareciam pintura."</p>
+          <span class="dep-author">Mariana S. · Ensaio Individual</span>
+        </div>
+        <div class="dep-card">
+          <div class="dep-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="dep-text">"Contratei para o casamento com o coração na mão, porque fotografia é o que sobra depois que tudo passa. Não me arrependo nem por um segundo. As fotos nos emocionaram até hoje."</p>
+          <span class="dep-author">Fernanda & Rafael · Casamento</span>
+        </div>
+        <div class="dep-card">
+          <div class="dep-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="dep-text">"Amei cada detalhe do ensaio de gestante. Ela tornou um momento que eu estava ansiosa em algo mágico e seguro. As fotos ficaram lindas demais."</p>
+          <span class="dep-author">Letícia M. · Gestante</span>
+        </div>
+        <div class="dep-card">
+          <div class="dep-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="dep-text">"Trouxemos as crianças com zero esperança de conseguir boas fotos rsrs, mas a Ana tem um jeito com criança que simplesmente funciona. Família reunida em fotos que vão ficar na parede pra sempre."</p>
+          <span class="dep-author">Camila & Família · Ensaio Família</span>
+        </div>
+      </div>
+    </div>
+    <div class="dep-nav">
+      <button class="dep-arrow" id="depPrev" aria-label="Depoimento anterior">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="dep-dots" id="depDots" role="tablist"></div>
+      <button class="dep-arrow" id="depNext" aria-label="Próximo depoimento">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA PRINCIPAL ─── -->
+<section id="cta" aria-labelledby="cta-title">
+  <div class="container">
+    <p class="cta-label reveal">Pronta para começar?</p>
+    <h2 class="cta-title reveal reveal-delay-1" id="cta-title">Vamos conversar sobre<br/><em>o seu ensaio?</em></h2>
+    <p class="cta-sub reveal reveal-delay-2">Datas com agenda aberta. Orçamento sem compromisso.</p>
+    <a href="https://wa.me/5516991730100?text=Olá%20Ana%20Laura,%20gostaria%20de%20solicitar%20um%20orçamento!" class="btn-wa-lg reveal reveal-delay-3" target="_blank" rel="noopener" aria-label="Contato via WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="faq-header">
+      <p class="section-label reveal">Dúvidas frequentes</p>
+      <h2 class="section-title reveal reveal-delay-1" id="faq-title">Perguntas que<br/><em>todo mundo faz</em></h2>
+      <div class="section-divider reveal reveal-delay-2" style="margin: 0 auto;"></div>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Como funciona o orçamento?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          Me mande uma mensagem no WhatsApp! Conversamos sobre o tipo de ensaio, a data, a locação e o que você espera das fotos — e te envio um orçamento personalizado sem compromisso.
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Preciso saber posar?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          Não! Minha função é justamente fazer com que você esqueça a câmera. Conduzo o ensaio com conversas, músicas e dinâmicas que fazem as expressões surgirem naturalmente. As melhores fotos sempre aparecem quando você ri de algo genuíno.
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Quanto tempo leva a entrega?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          Para ensaios (individuais, casais, gestantes, família), o prazo médio de entrega é de 15 a 20 dias úteis. Para casamentos e eventos maiores, de 30 a 40 dias. As fotos são entregues em alta resolução por link privado de download.
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Como reservar uma data?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          Após alinharmos os detalhes do ensaio, a data é confirmada com o pagamento de um sinal. Datas são reservadas por ordem de chegada, então quanto antes entrar em contato, melhor — principalmente para casamentos!
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Quais cidades são atendidas?
+          <span class="faq-icon" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          Atendo Ribeirão Preto e toda a região — incluindo Sertãozinho, Jaboticabal, São Simão, Cravinhos, Pradópolis e cidades vizinhas. Para outras localidades, entre em contato e verificamos disponibilidade com taxa de deslocamento.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ─── -->
+<section id="cta-final" aria-label="Contato">
+  <div class="cta-final-bg" aria-hidden="true"></div>
+  <div class="cta-final-overlay" aria-hidden="true"></div>
+  <div class="cta-final-content container">
+    <p class="reveal">Entre em contato</p>
+    <h2 class="reveal reveal-delay-1">O seu momento especial<br/>merece ser lembrado.</h2>
+    <p class="cta-final-num reveal reveal-delay-2">+55 16 99173-0100</p>
+    <a href="https://wa.me/5516991730100?text=Olá%20Ana%20Laura,%20gostaria%20de%20solicitar%20um%20orçamento!" class="btn-wa-lg reveal reveal-delay-3" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Solicitar Orçamento
+    </a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Ana Laura</div>
+      <div class="footer-social" aria-label="Redes sociais">
+        <!-- Instagram -->
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5516991730100" aria-label="WhatsApp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Ana Laura Fotografia · Todos os direitos reservados · Ribeirão Preto, SP</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── HEADER SCROLL ───
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ─── HAMBURGER ───
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+    mobileNav.classList.toggle('open', open);
+    mobileNav.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link, .mobile-wa').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      mobileNav.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ─── SCROLL REVEAL ───
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ─── PORTFOLIO FILTER ───
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const portfolioItems = document.querySelectorAll('.portfolio-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      portfolioItems.forEach(item => {
+        const cat = item.dataset.cat;
+        const hide = filter !== 'all' && cat !== filter;
+        item.style.transition = 'opacity .4s, transform .4s';
+        if (hide) {
+          item.style.opacity = '0';
+          item.style.transform = 'scale(.96)';
+          setTimeout(() => { item.classList.add('hidden'); item.style.transform = ''; }, 380);
+        } else {
+          item.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              item.style.opacity = '1';
+              item.style.transform = '';
+            });
+          });
+        }
+      });
+    });
+  });
+
+  // ─── CAROUSEL ───
+  const track = document.getElementById('depTrack');
+  const cards = track.querySelectorAll('.dep-card');
+  const dotsWrap = document.getElementById('depDots');
+  let current = 0;
+  const cardCount = cards.length;
+  // dots
+  cards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dep-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Depoimento ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  function goTo(n) {
+    current = (n + cardCount) % cardCount;
+    const w = cards[0].offsetWidth + 24;
+    track.style.transform = `translateX(-${current * w}px)`;
+    dotsWrap.querySelectorAll('.dep-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  document.getElementById('depPrev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('depNext').addEventListener('click', () => goTo(current + 1));
+  // auto
+  let depTimer = setInterval(() => goTo(current + 1), 5000);
+  track.addEventListener('mouseenter', () => clearInterval(depTimer));
+  track.addEventListener('mouseleave', () => { depTimer = setInterval(() => goTo(current + 1), 5000); });
+
+  // ─── FAQ ───
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    btn.addEventListener('click', () => {
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+
+  // ─── REDUCED MOTION ───
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
